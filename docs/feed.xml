@@ -21,6 +21,16 @@
     <itunes:explicit>no</itunes:explicit>
     <itunes:type>episodic</itunes:type>
     <item>
+      <title>Daily Readings - 11 December 2026</title>
+      <description>The reading, the Gospel, and the words of the Popes for 11 December 2026.</description>
+      <link>https://www.vaticannews.va/en/word-of-the-day/2026/12/11.html</link>
+      <guid isPermaLink="false">2026-12-11</guid>
+      <pubDate>Fri, 11 Dec 2026 07:00:00 +0000</pubDate>
+      <enclosure url="https://andrewbrain13-spec.github.io/Daily-readings/audio/2026-12-11.mp3" length="962064" type="audio/mpeg" />
+      <itunes:duration>160</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+    </item>
+    <item>
       <title>Daily Readings - 10 December 2026</title>
       <description>The reading, the Gospel, and the words of the Popes for 10 December 2026.</description>
       <link>https://www.vaticannews.va/en/word-of-the-day/2026/12/10.html</link>
@@ -598,16 +608,6 @@
       <pubDate>Wed, 14 Oct 2026 07:00:00 +0000</pubDate>
       <enclosure url="https://andrewbrain13-spec.github.io/Daily-readings/audio/2026-10-14.mp3" length="1041264" type="audio/mpeg" />
       <itunes:duration>173</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
-    </item>
-    <item>
-      <title>Daily Readings - 13 October 2026</title>
-      <description>The reading, the Gospel, and the words of the Popes for 13 October 2026.</description>
-      <link>https://www.vaticannews.va/en/word-of-the-day/2026/10/13.html</link>
-      <guid isPermaLink="false">2026-10-13</guid>
-      <pubDate>Tue, 13 Oct 2026 07:00:00 +0000</pubDate>
-      <enclosure url="https://andrewbrain13-spec.github.io/Daily-readings/audio/2026-10-13.mp3" length="996192" type="audio/mpeg" />
-      <itunes:duration>166</itunes:duration>
       <itunes:explicit>no</itunes:explicit>
     </item>
   </channel>
