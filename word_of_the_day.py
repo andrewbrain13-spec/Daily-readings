@@ -54,6 +54,12 @@ BROWSER_HEADERS = {
 }
 
 DUE_STRING = os.environ.get("DUE_STRING", "today at 7am").strip()
+# The time of day the task is due, as HH:MM:SS. Used with an explicit date so
+# the due time does not depend on when the job ran.
+DUE_TIME = os.environ.get("DUE_TIME", "07:00:00").strip()
+# How many days ahead to file tasks. Filing tomorrow's today means the task is
+# in place long before its 7am due time no matter how late the job runs.
+TASK_LEAD_DAYS = int(os.environ.get("TASK_LEAD_DAYS", "1"))
 
 # Podcast publishing. When SITE_URL is set the script also writes the day's
 # audio and a rebuilt feed into PUBLISH_DIR, which a public GitHub Pages site
@@ -784,10 +790,20 @@ def todoist_upload(path):
     return resp.json()
 
 
-def todoist_deliver_link(title, description, listen_url):
-    """Create the task with a comment that is just a tappable listen link."""
+def todoist_deliver_link(title, description, listen_url, due_date=None):
+    """Create the task with a comment that is just a tappable listen link.
+
+    due_date pins the task to an exact day rather than a phrase like "today".
+    That matters because tasks are now filed a day early: a relative phrase
+    would be read against whenever the job happened to run, and the job has
+    been running as much as sixteen hours behind its schedule.
+    """
     temp_id = str(uuid.uuid4())
-    task_args = {"content": title, "due": {"string": DUE_STRING}}
+    if due_date is not None:
+        due = {"date": "{}T{}".format(due_date.isoformat(), DUE_TIME)}
+    else:
+        due = {"string": DUE_STRING}
+    task_args = {"content": title, "due": due}
     if description:
         task_args["description"] = description[:15000]
     if PROJECT_ID:
@@ -905,23 +921,42 @@ def main():
         prune_episodes()
         rebuild_feed()
 
-        # The task is tracked separately from the episode, because episodes are
-        # now built in advance and their presence no longer means the morning
-        # task has been filed.
-        marker = task_marker(today)
-        if os.path.exists(marker):
-            log("Today's task already exists. Nothing more to do.")
-            return 0
+        # File tomorrow's task as well as today's, for the same reason episodes
+        # are built ahead. The job is scheduled for the early hours but GitHub
+        # has been running it as much as sixteen hours late, so a task filed on
+        # its own morning arrived in the afternoon, already overdue. Filing a
+        # day early means it is waiting well before its 7am due time whenever
+        # the job actually runs.
+        #
+        # Today is still included so a day that was somehow missed gets filed
+        # rather than skipped, and the marker keeps either from repeating.
+        filed = []
+        for offset in range(0, max(1, TASK_LEAD_DAYS + 1)):
+            target = today + datetime.timedelta(days=offset)
+            marker = task_marker(target)
+            if os.path.exists(marker):
+                continue
+            episode = os.path.join(audio_dir(), "{}.mp3".format(target.isoformat()))
+            if not os.path.exists(episode):
+                log("No episode for {} yet, so no task filed.".format(
+                    target.isoformat()))
+                continue
+            parts, page_url = scrape(target)
+            description = build_description(parts, page_url)
+            title = "Word of the Day: {} {}".format(
+                target.strftime("%b"), target.day)
+            listen_url = SHOW_LINK or "{}/{}/{}.mp3".format(
+                SITE_URL, AUDIO_DIR_NAME, target.isoformat())
+            todoist_deliver_link(title, description, listen_url, due_date=target)
+            os.makedirs(os.path.dirname(marker), exist_ok=True)
+            with open(marker, "w") as handle:
+                handle.write("task created\n")
+            filed.append(target.isoformat())
 
-        parts, page_url = scrape(today)
-        description = build_description(parts, page_url)
-        title = "Word of the Day: {} {}".format(today.strftime("%b"), today.day)
-        name = "{}.mp3".format(today.isoformat())
-        listen_url = SHOW_LINK or "{}/{}/{}".format(SITE_URL, AUDIO_DIR_NAME, name)
-        todoist_deliver_link(title, description, listen_url)
-        os.makedirs(os.path.dirname(marker), exist_ok=True)
-        with open(marker, "w") as handle:
-            handle.write("task created\n")
+        if filed:
+            log("Filed tasks for: {}".format(", ".join(filed)))
+        else:
+            log("Tasks already filed for every day in the window.")
         return 0
 
     # Without SITE_URL the original behaviour is unchanged: build today's audio
