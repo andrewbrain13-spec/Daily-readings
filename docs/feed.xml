@@ -610,15 +610,5 @@
       <itunes:duration>214</itunes:duration>
       <itunes:explicit>no</itunes:explicit>
     </item>
-    <item>
-      <title>Daily Readings - 28 October 2026</title>
-      <description>The reading, the Gospel, and the words of the Popes for 28 October 2026.</description>
-      <link>https://www.vaticannews.va/en/word-of-the-day/2026/10/28.html</link>
-      <guid isPermaLink="false">2026-10-28</guid>
-      <pubDate>Wed, 28 Oct 2026 07:00:00 +0000</pubDate>
-      <enclosure url="https://andrewbrain13-spec.github.io/Daily-readings/audio/2026-10-28.mp3" length="935136" type="audio/mpeg" />
-      <itunes:duration>155</itunes:duration>
-      <itunes:explicit>no</itunes:explicit>
-    </item>
   </channel>
 </rss>
