@@ -21,6 +21,16 @@
     <itunes:explicit>no</itunes:explicit>
     <itunes:type>episodic</itunes:type>
     <item>
+      <title>Daily Readings - 03 January 2027</title>
+      <description>The reading, the Gospel, and the words of the Popes for 03 January 2027.</description>
+      <link>https://www.vaticannews.va/en/word-of-the-day/2027/01/03.html</link>
+      <guid isPermaLink="false">2027-01-03</guid>
+      <pubDate>Sun, 03 Jan 2027 07:00:00 +0000</pubDate>
+      <enclosure url="https://andrewbrain13-spec.github.io/Daily-readings/audio/2027-01-03.mp3" length="1691424" type="audio/mpeg" />
+      <itunes:duration>281</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+    </item>
+    <item>
       <title>Daily Readings - 02 January 2027</title>
       <description>The reading, the Gospel, and the words of the Popes for 02 January 2027.</description>
       <link>https://www.vaticannews.va/en/word-of-the-day/2027/01/02.html</link>
